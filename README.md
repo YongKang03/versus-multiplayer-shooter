@@ -33,10 +33,7 @@ My teammate primary handled the multiplyer networking (includes server setup, cl
 
 ## Technical Feature
 
-### Third-person aiming
-
-
-### Modular stat system
+### Stat
 A reusable framework for managing gameplay attributes. Enhanced architecture from the <a href="https://github.com/YongKang03/tower-defense-template">Tower Defense Template</a> project.
 
 Developed a `StatManager` that stores multiple `Stat` with a configurable list through a common interface. Each `Stat` owns a `StatType` enum and `StatData` ScriptableObject to represent their uniqueness. Each stat gets their properties defined in the Unity Inspector, while configuration values are stored separately using `StatData`. `StatManager` exposes these stats to other classes with encapsulation.
@@ -44,12 +41,14 @@ Developed a `StatManager` that stores multiple `Stat` with a configurable list t
 <br>
 
 Refinement:<br><br>
-Instead of relying on predefined stat implementations, `StatManager` now manages a configurable collection of `Stat` objects. Each entry in `StatManager` now can be manually paired with a `StatType` and its corresponding `StatData` instead of hardcoded stats, making the relationship between runtime stats and their configuration assets explicit. `Stat` has its abstract implementation removed to reduce unnecessary complexity. These provide a cleaner Inspector workflow, simplifies the process of adding new stats and improves the maintainability and scalability of the overall framework.
+Instead of relying on predefined stat implementations, `StatManager` now manages a configurable collection of `Stat` objects. Each entry in `StatManager` now can be manually paired with a `StatType` and its corresponding `StatData` instead of hardcoded stats, making the relationship between runtime stats and their configuration assets explicit. `Stat` has its abstract implementation removed to reduce unnecessary complexity. These provide a cleaner Inspector workflow, simplify the process of adding new stats and improve the maintainability and scalability of the overall framework.
 
 Advantage:
-- Supports adding new stat types without modifying existing systems.
-- Separates runtime values from configurable data.
-- Allows UI and gameplay systems to access stats through a unified interface.
+- Provides a centralized system for managing different stat types through a unified interface.
+- Generic implementation supports reuse across different gameplay entity types.
+- Separates runtime stat logic from configurable data using ScriptableObjects.
+- Allows gameplay and UI systems to access stats through a unified interface.
+- Supports adding new stat types through configuration without modifying existing systems.
 
 <p align="center">
   <br>
@@ -59,21 +58,25 @@ Advantage:
   <br><br>
 </p>
 
-### Combat state machine
+### State machine
 A reusable framework for controlling gameplay behaviours without hardcoding state transitions for individual game objects. Enhanced architecture from the <a href="https://github.com/YongKang03/tower-defense-template">Tower Defense Template</a> project.
 
-Implemented a `StateMachine` architecture that supports and scales with states and entities. Individual states are created as `StateSO` ScriptableObject containing configurable enter, update and exit behaviours. Every enter, update and exit behaviours are defined as `StateBehaviourSO` ScriptableObject where they run a specific behaviour from a defined state manager. State transitions are evaluated through reusable `TransitionSO` objects during the update behaviours, which contains a `ConditionGroupSO` that runs multiple `ConditionSO` and return the desired boolean output from each of them, the logical operator (AND/OR) that determines the transition result from the conditions evaluation and the new `StateSO` to switch to. `EventSO` ScriptableObject is used to represent an event that can be invoked later for others in the `StateSO` behaviours using `InvokeEventSO` (`EventSO` and `InvokeEventSO` are SO-driven concept, they can be expanded to handle different type of events such as void or interface-based events). Each behaviour can be configured directly in the Unity Inspector after the required methods are defined, allowing state logic to be adjusted without modifying source code.
+Implemented a `StateMachine` architecture that supports and scales with `StateSO` and entities, and `StateManager`[^1] that manages a configurable list of `StateDictionary`[^1]. `StateDictionary` stores a `StateType`[^1] enum and `StateSO` to define each state through `StateManager`. `StateMachine` holds a generic entity and `StateType`, allowing each `StateSO` to be exposed to other classes with `StateManager`. Individual states are created as `StateSO` ScriptableObject containing configurable enter, update and exit behaviours. Every enter, update and exit behaviours are defined as `StateBehaviourSO` ScriptableObject where they run a specific behaviour from a defined state manager. State transitions are evaluated through reusable `TransitionSO` objects during the update behaviours, which contains a `ConditionGroupSO` that runs multiple `ConditionSO` boolean method and return the desired boolean output from each of condition, the logical operator (AND/OR) that determines the transition result from the condition evaluations and the new `StateSO` to switch to. `EventSO`[^2] ScriptableObject is used to represent an event that can be invoked later for others in the `StateSO` behaviours using `InvokeEventSO`[^2]. Each behaviour can be configured directly in the Unity Inspector after the required methods are defined, allowing state logic to be adjusted without modifying source code.
+
+[^1]: The diagrams and descriptions use the generic terms (`StateManager`, `StateType`, `StateDictionary`) to illustrate the reusable architecture. The project uses different naming convention (`CombatStateManager`, `CombatStateType`, `CombatStateDictionary`) to describe specific implementations.
+[^2]: The diagrams and descriptions use the generic terms (`EventSO`, `InvokeEventSO`) to illustrate the ScriptableObject-driven event concepts. The current implementation demonstrates a basic void event, but the architecture can be expanded to support different event types as required.
 
 <br>
 
 Refinement:<br><br>
-
+Instead of relying on predefined state implementations, `StateManager` now manages a configurable collection of `StateSO`. Each entry in `StateManager` now can be manually paired with a `StateType` and its corresponding `StateSO` instead of hardcoded states, making the relationship between runtime states and their configuration assets explicit. `StateMachine` and `StateSO` now implement a generic architecture to be reused across different entity types. The current state of the `StateManager` can be exposed to other classes with the implementation of `StateType`. The `TransitionSO` can handle multiple condition checkings with `ConditionGroupSO` instead of `ConditionSO` to evaluate more complex gameplay behaviours. These provide a cleaner Inspector workflow, simplify the process of adding new states and improve the maintainability and scalability of the overall framework.
 
 Advantage:
-- Generic implementation reusable across different entity types.
-- ScriptableObject-driven workflow reduces duplicated code.
-- Behaviours and transitions can be composed through the Unity Inspector.
-- Encourages separation between state logic and gameplay objects.
+- Provides a centralized system for managing different state types through a unified interface.
+- Generic implementation supports reuse across different gameplay entity types.
+- Provides a reusable state workflow that separates state logic from gameplay entities.
+- ScriptableObject-driven workflow reduces duplicated code and improves Inspector-based configuration.
+- Exposes current state information to other systems safely for gameplay interaction and debugging.
 
 <p align="center">
   <br>
@@ -88,7 +91,18 @@ Advantage:
   <br><br>
 </p>
 
+### Third-person aiming and shooting
+Third-person aiming and shooting design that provides consistent aiming and shooting behaviour.
+
+During the aim state, the character rotates towards the camera's forward direction while the weapon aligns with the same aiming direction. Inverse kinematics (IK) is applied to the character's hands to maintain a visually consistent weapon holding pose during aiming. The aiming system uses a camera-based raycast to determine the player's intended aim point and direction. The aim is calculated with the weapon muzzle angle to prevent illogical shooting behaviour caused by the difference between the camera position and weapon muzzle position. The weapon chooses the aim point as the shoot direction if the angle is within acceptable range, or the weapon muzzle forward as the shoot direction otherwise. The recoil is applied on the final shoot direction, and the direction is finally passed to the weapon system to perform the shooting behaviour.
+
+Advantage:
+- Provides balance between player aiming intention and weapon physical direction for shooting behaviour.
+- Maintains visual consistency between player input, character rotation and weapon orientation.
+- Provides flexible aiming and shooting foundation that can support different weapon configurations.
+
 ### Object pooling
+
 
 
 ## Technology
