@@ -44,11 +44,10 @@ Refinement:<br><br>
 Instead of relying on predefined stat implementations, `StatManager` now manages a configurable collection of `Stat` objects. Each entry in `StatManager` now can be manually paired with a `StatType` and its corresponding `StatData` instead of hardcoded stats, making the relationship between runtime stats and their configuration assets explicit. `Stat` has its abstract implementation removed to reduce unnecessary complexity. These provide a cleaner Inspector workflow, simplify the process of adding new stats and improve the maintainability and scalability of the overall framework.
 
 Advantage:
-- Provides a centralized system for managing different stat types through a unified interface.
-- Generic implementation supports reuse across different gameplay entity types.
+- Provides a centralized system for managing different stat types with Inspector-based configuration.
+- Generic implementation supports reusability and scalability across different gameplay entity types.
 - Separates runtime stat logic from configurable data using ScriptableObjects.
 - Allows gameplay and UI systems to access stats through a unified interface.
-- Supports adding new stat types through configuration without modifying existing systems.
 
 <p align="center">
   <br>
@@ -61,7 +60,7 @@ Advantage:
 ### State machine
 A reusable framework for controlling gameplay behaviours without hardcoding state transitions for individual game objects. Enhanced architecture from the <a href="https://github.com/YongKang03/tower-defense-template">Tower Defense Template</a> project.
 
-Implemented a `StateMachine` architecture that supports and scales with `StateSO` and entities, and `StateManager`[^1] that manages a configurable list of `StateDictionary`[^1]. `StateDictionary` stores a `StateType`[^1] enum and `StateSO` to define each state through `StateManager`. `StateMachine` holds a generic entity and `StateType`, allowing each `StateSO` to be exposed to other classes with `StateManager`. Individual states are created as `StateSO` ScriptableObject containing configurable enter, update and exit behaviours. Every enter, update and exit behaviours are defined as `StateBehaviourSO` ScriptableObject where they run a specific behaviour from a defined state manager. State transitions are evaluated through reusable `TransitionSO` objects during the update behaviours, which contains a `ConditionGroupSO` that runs multiple `ConditionSO` boolean method and return the desired boolean output from each of condition, the logical operator (AND/OR) that determines the transition result from the condition evaluations and the new `StateSO` to switch to. `EventSO`[^2] ScriptableObject is used to represent an event that can be invoked later for others in the `StateSO` behaviours using `InvokeEventSO`[^2]. Each behaviour can be configured directly in the Unity Inspector after the required methods are defined, allowing state logic to be adjusted without modifying source code.
+Implemented a `StateMachine<TContext, TStateTpye>` architecture that supports and scales with `StateSO` and entities, and `StateManager`[^1] that manages a configurable list of `StateDictionary`[^1]. `StateDictionary` stores a `StateType`[^1] enum and `StateSO` to define each state through `StateManager`. `StateMachine<TContext, TStateTpye>` holds a generic entity and `StateType`, allowing each `StateSO` to be exposed to other classes with `StateManager`. Individual states are created as `StateSO` ScriptableObject containing configurable enter, update and exit behaviours. Every enter, update and exit behaviours are defined as `StateBehaviourSO` ScriptableObject where they run a specific behaviour from a defined state manager. State transitions are evaluated through reusable `TransitionSO` objects during the update behaviours, which contains a `ConditionGroupSO` that runs multiple `ConditionSO` boolean method and return the desired boolean output from each of condition, the logical operator (AND/OR) that determines the transition result from the condition evaluations and the new `StateSO` to switch to. `EventSO`[^2] ScriptableObject is used to represent an event that can be invoked later for others in the `StateSO` behaviours using `InvokeEventSO`[^2]. Each behaviour can be configured directly in the Unity Inspector after the required methods are defined, allowing state logic to be adjusted without modifying source code.
 
 [^1]: The diagrams and descriptions use the generic terms (`StateManager`, `StateType`, `StateDictionary`) to illustrate the reusable architecture. The project uses different naming convention (`CombatStateManager`, `CombatStateType`, `CombatStateDictionary`) to describe specific implementations.
 [^2]: The diagrams and descriptions use the generic terms (`EventSO`, `InvokeEventSO`) to illustrate the ScriptableObject-driven event concepts. The current implementation demonstrates a basic void event, but the architecture can be expanded to support different event types as required.
@@ -69,14 +68,13 @@ Implemented a `StateMachine` architecture that supports and scales with `StateSO
 <br>
 
 Refinement:<br><br>
-Instead of relying on predefined state implementations, `StateManager` now manages a configurable collection of `StateSO`. Each entry in `StateManager` now can be manually paired with a `StateType` and its corresponding `StateSO` instead of hardcoded states, making the relationship between runtime states and their configuration assets explicit. `StateMachine` and `StateSO` now implement a generic architecture to be reused across different entity types. The current state of the `StateManager` can be exposed to other classes with the implementation of `StateType`. The `TransitionSO` can handle multiple condition checkings with `ConditionGroupSO` instead of `ConditionSO` to evaluate more complex gameplay behaviours. These provide a cleaner Inspector workflow, simplify the process of adding new states and improve the maintainability and scalability of the overall framework.
+Instead of relying on predefined state implementations, `StateManager` now manages a configurable collection of `StateSO`. Each entry in `StateManager` now can be manually paired with a `StateType` and its corresponding `StateSO` instead of hardcoded states, making the relationship between runtime states and their configuration assets explicit. `StateMachine<TContext, TStateTpye>` and `StateSO` now implement a generic architecture to be reused across different entity types. The current state of the `StateManager` can be exposed to other classes with the implementation of `StateType`. The `TransitionSO` can handle multiple condition checkings with `ConditionGroupSO` instead of `ConditionSO` to evaluate more complex gameplay behaviours. These provide a cleaner Inspector workflow, simplify the process of adding new states and improve the maintainability and scalability of the overall framework.
 
 Advantage:
-- Provides a centralized system for managing different state types through a unified interface.
-- Generic implementation supports reuse across different gameplay entity types.
+- Provides a centralized system for managing different state types with Inspector-based configuration.
+- Generic implementation supports reusability and scalability across different gameplay entity types.
 - Provides a reusable state workflow that separates state logic from gameplay entities.
-- ScriptableObject-driven workflow reduces duplicated code and improves Inspector-based configuration.
-- Exposes current state information to other systems safely for gameplay interaction and debugging.
+- ScriptableObject-driven workflow reduces duplicated code.
 
 <p align="center">
   <br>
@@ -101,9 +99,33 @@ Advantage:
 - Maintains visual consistency between player input, character rotation and weapon orientation.
 - Provides flexible aiming and shooting foundation that can support different weapon configurations.
 
+<p align="center">
+  <br>
+  <img src="Media/VersusMultiplayerShooter_ThirdPersonAimShoot_Diagram.png" width="480">
+  <br>
+  The diagram of the third-person aiming and shooting design.
+  <br><br>
+</p>
+
 ### Object pooling
+A generic object pooling framework that centralizes the creation, retrieval and recycling of reusable gameplay objects.
 
+A generic `ObjectPool<T>` was developed to manage reusable gameplay objects such as bullets. Individual pools are created through configurable `PoolDefinition` ScriptableObjects and initialized by a `PoolBootstrapper`, allowing different object types to be registered without modifying the pooling framework. `ObjectPoolManager` acts as a centralized manager for creating, retrieving and returning pooled objects. Individual pools implement the common `IObjectPool` interface, allowing the manager to store and interact with different generic `ObjectPool<T>` implementations through a unified abstraction. During object creation, each instance is automatically registered with its originating pool, allowing objects to be returned using only their instance reference without requiring external systems to track which pool they belong to. The framework also supports optional `IPoolable` lifecycle callbacks, enabling pooled objects to reset their internal state whenever they are retrieved from or returned to the pool.
 
+Advantage:
+- Provides a centralized system for managing different object pool types with Inspector-based configuration.
+- Generic implementation supports reusability and scalability across different gameplay entity types.
+- ScriptableObject-driven workflow automatically initializes and configures pools from ScriptableObject assets.
+- Lifecycle callbacks automatically initialize and reset pooled objects when they are retrieved or returned.
+- Automatic pool ownership tracking allows instances to be returned directly to their originating pool.
+
+<p align="center">
+  <br>
+  <img src="Media/VersusMultiplayerShooter_ObjectPool_Architecture.png" width="480">
+  <br>
+  The architecture of the <code>ObjectPool</code>.
+  <br><br>
+</p>
 
 ## Technology
 - **Unity** – Core game engine used for developing the game archtiecture and systems.
