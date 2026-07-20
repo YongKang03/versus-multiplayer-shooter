@@ -101,7 +101,7 @@ Advantage:
 
 <p align="center">
   <br>
-  <img src="Media/VersusMultiplayerShooter_ThirdPersonAimShoot_Diagram.png" width="480">
+  <img src="Media/VersusMultiplayerShooter_ThirdPersonAimAndShoot_Diagram.png" width="960">
   <br>
   The diagram of the third-person aiming and shooting design.
   <br><br>
@@ -121,9 +121,14 @@ Advantage:
 
 <p align="center">
   <br>
-  <img src="Media/VersusMultiplayerShooter_ObjectPool_Architecture.png" width="480">
+  <img src="Media/VersusMultiplayerShooter_ObjectPool_Architecture.png" width="960">
   <br>
   The architecture of the <code>ObjectPool</code>.
+    <br><br>
+  
+  <img src="Media/VersusMultiplayerShooter_ObjectPool_RuntimeFlow.png" width="960">
+  <br>
+  The runtime flow of the <code>ObjectPool</code>.
   <br><br>
 </p>
 
