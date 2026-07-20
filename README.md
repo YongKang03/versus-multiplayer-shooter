@@ -78,12 +78,12 @@ Advantage:
 
 <p align="center">
   <br>
-  <img src="Media/VersusMultiplayerShooter_StateMachine_Architecture.png" width="960">
+  <img src="Media/VersusMultiplayerShooter_StateMachine_Architecture.png" width="1920">
   <br>
   The architecture of the <code>StateMachine</code>.
   <br><br>
   
-  <img src="Media/VersusMultiplayerShooter_StateMachine_RuntimeFlow.png" width="960">
+  <img src="Media/VersusMultiplayerShooter_StateMachine_RuntimeFlow.png" width="1920">
   <br>
   The runtime flow of the <code>StateMachine</code>.
   <br><br>
@@ -101,7 +101,7 @@ Advantage:
 
 <p align="center">
   <br>
-  <img src="Media/VersusMultiplayerShooter_ThirdPersonAimAndShoot_Diagram.png" width="960">
+  <img src="Media/VersusMultiplayerShooter_ThirdPersonAimAndShoot_Diagram.png" width="720">
   <br>
   The diagram of the third-person aiming and shooting design.
   <br><br>
@@ -121,12 +121,12 @@ Advantage:
 
 <p align="center">
   <br>
-  <img src="Media/VersusMultiplayerShooter_ObjectPool_Architecture.png" width="960">
+  <img src="Media/VersusMultiplayerShooter_ObjectPool_Architecture.png" width="1920">
   <br>
   The architecture of the <code>ObjectPool</code>.
     <br><br>
   
-  <img src="Media/VersusMultiplayerShooter_ObjectPool_RuntimeFlow.png" width="960">
+  <img src="Media/VersusMultiplayerShooter_ObjectPool_RuntimeFlow.png" width="1920">
   <br>
   The runtime flow of the <code>ObjectPool</code>.
   <br><br>
