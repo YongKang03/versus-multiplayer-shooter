@@ -55,6 +55,10 @@ Advantage:
   <br>
   The architecture of the <code>Stat</code>.
   <br><br>
+
+  <img src="Media/VersusMultiplayerShooter_StatManager.png" width="480">
+  <br>
+  The example of <code>StatManager</code> in Unity Inspector.
 </p>
 
 ### State machine
@@ -78,15 +82,24 @@ Advantage:
 
 <p align="center">
   <br>
-  <img src="Media/VersusMultiplayerShooter_StateMachine_Architecture.png" width="1920">
+  <img src="Media/VersusMultiplayerShooter_StateMachine_Architecture.png" width="960">
   <br>
   The architecture of the <code>StateMachine</code>.
   <br><br>
   
-  <img src="Media/VersusMultiplayerShooter_StateMachine_RuntimeFlow.png" width="1920">
+  <img src="Media/VersusMultiplayerShooter_StateMachine_RuntimeFlow.png" width="960">
   <br>
   The runtime flow of the <code>StateMachine</code>.
   <br><br>
+
+  <img src="Media/VersusMultiplayerShooter_StateManagerExample.png" width="480">
+  <br>
+  The example of the <code>StateManager</code> in Unity Inspector.
+  <br><br>
+
+  <img src="Media/VersusMultiplayerShooter_StateSOExample.png" width="480">
+  <br>
+  The example of the <code>StateSO</code> in Unity Inspector.
 </p>
 
 ### Third-person aiming and shooting
@@ -121,15 +134,19 @@ Advantage:
 
 <p align="center">
   <br>
-  <img src="Media/VersusMultiplayerShooter_ObjectPool_Architecture.png" width="1920">
+  <img src="Media/VersusMultiplayerShooter_ObjectPool_Architecture.png" width="960">
   <br>
   The architecture of the <code>ObjectPool</code>.
-    <br><br>
+  <br><br>
   
-  <img src="Media/VersusMultiplayerShooter_ObjectPool_RuntimeFlow.png" width="1920">
+  <img src="Media/VersusMultiplayerShooter_ObjectPool_RuntimeFlow.png" width="960">
   <br>
   The runtime flow of the <code>ObjectPool</code>.
   <br><br>
+
+  <img src="Media/VersusMultiplayerShooter_PoolBootstrapper.png" width="480">
+  <br>
+  The example of the <code>PoolBootstrapper</code> in Unity Inspector.
 </p>
 
 ## Technology
@@ -140,4 +157,23 @@ Advantage:
 - **GitHub + GitHub Desktop** - Version control and work merging for the project.
 
 ## Media
+<p align="center">
+  <img src="Media/VersusMultiplayerShooter_BasicGameplayDemoGif.gif" width="720">
+  <br>
+  The basic gameplay demo of the <em>Versus Multiplayer Shooter</em>.
+  <br><br>
 
+  <img src="Media/VersusMultiplayerShooter_NetworkingCombatDemoGif.gif" width="720">
+  <br>
+  The networking combat demo of the <em>Versus Multiplayer Shooter</em>.
+  <br><br>
+  
+  <img src="Media/VersusMultiplayerShooter_WorldTeleportingDemoGif.gif" width="720">
+  <br>
+  The world teleporting demo of the <em>Versus Multiplayer Shooter</em>.
+  <br><br>
+
+  <img src="Media/VersusMultiplayerShooter_WeaponDataExample.png" width="480">
+  <br>
+  The example of <code>WeaponData</code> in Unity Inspector.
+</p>
