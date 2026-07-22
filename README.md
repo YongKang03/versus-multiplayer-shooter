@@ -34,7 +34,7 @@ My teammate primary handled the multiplyer networking (includes server setup, cl
 ## Technical Feature
 
 ### Stat
-A reusable framework for managing gameplay attributes. Enhanced architecture from the <a href="https://github.com/YongKang03/tower-defense-template">Tower Defense Template</a> project.
+A reusable framework for managing gameplay attributes. Enhanced architecture from the <a href="https://github.com/YongKang03/tower-defense-template#stat">Tower Defense Template</a> project.
 
 Developed a `StatManager` that stores multiple `Stat` with a configurable list through a common interface. Each `Stat` owns a `StatType` enum and `StatData` ScriptableObject to represent their uniqueness. Each stat gets their properties defined in the Unity Inspector, while configuration values are stored separately using `StatData`. `StatManager` exposes these stats to other classes with encapsulation.
 
@@ -62,7 +62,7 @@ Advantage:
 </p>
 
 ### State machine
-A reusable framework for controlling gameplay behaviours without hardcoding state transitions for individual game objects. Enhanced architecture from the <a href="https://github.com/YongKang03/tower-defense-template">Tower Defense Template</a> project.
+A reusable framework for controlling gameplay behaviours without hardcoding state transitions for individual game objects. Enhanced architecture from the <a href="https://github.com/YongKang03/tower-defense-template#state-machine">Tower Defense Template</a> project.
 
 Implemented a `StateMachine<TContext, TStateTpye>` architecture that supports and scales with `StateSO` and entities, and `StateManager`[^1] that manages a configurable list of `StateDictionary`[^1]. `StateDictionary` stores a `StateType`[^1] enum and `StateSO` to define each state through `StateManager`. `StateMachine<TContext, TStateTpye>` holds a generic entity and `StateType`, allowing each `StateSO` to be exposed to other classes with `StateManager`. Individual states are created as `StateSO` ScriptableObject containing configurable enter, update and exit behaviours. Every enter, update and exit behaviours are defined as `StateBehaviourSO` ScriptableObject where they run a specific behaviour from a defined state manager. State transitions are evaluated through reusable `TransitionSO` objects during the update behaviours, which contains a `ConditionGroupSO` that runs multiple `ConditionSO` boolean method and return the desired boolean output from each of condition, the logical operator (AND/OR) that determines the transition result from the condition evaluations and the new `StateSO` to switch to. `EventSO`[^2] ScriptableObject is used to represent an event that can be invoked later for others in the `StateSO` behaviours using `InvokeEventSO`[^2]. Each behaviour can be configured directly in the Unity Inspector after the required methods are defined, allowing state logic to be adjusted without modifying source code.
 
@@ -166,7 +166,7 @@ The current prototype focuses on establishing the core multiplayer combat founda
 While the current implementation successfully establishes server-authoritative combat behaviour, some potential authoritative issues may remain. Further improvements could be made in **planning network ownership and synchronization responsibilities** earlier during development to ensure behaviours are handled properly especially for network layer. Future exploration would include advanced networking techniques such as **lag compensation, client-side prediction, server reconciliation and anti-cheating handling** to improve responsiveness and provide a smoother multiplayer experience.
 
 ### State architecture enhancement
-The current state architecture provides a flexible foundation for managing gameplay states, but further improvements could increase its scalability. One potential enhancement is **introducing more configurable parameters** for `StateBehaviourSO`, allowing behaviours to be customized directly when assigned to states instead of requiring separate configurations. Additionally, the transition system could be expanded to **support executing behaviours during state transitions** to handle transition-specific behaviours.
+The current state architecture provides a flexible foundation for managing gameplay states, but further improvements could increase its scalability. One potential enhancement is **introducing more configurable parameters** for `StateBehaviourSO`, allowing behaviours to be customized directly when assigned to states instead of requiring separate configurations. Additionally, the transition system, `TransitionSO` could be expanded to **support executing behaviours during state transitions** to handle transition-specific behaviours.
 
 ### Third-person aiming and shooting refinement
 The current third-person aiming and shooting system provides a functional shooting experience by combining camera-based aiming, weapon direction calculation and recoil adjustment. However, further refinement is required to achieve a better balance between player responsiveness and realistic weapon behaviour. Future improvements could include **deeper research into aiming techniques, recoil handling and shooting feedback** commonly used in modern third-person shooters to design a better shooting experience.
