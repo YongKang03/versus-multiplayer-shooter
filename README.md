@@ -156,6 +156,31 @@ Advantage:
 - **Microsoft Visual Studio** – IDE used for scripting and debugging.
 - **GitHub + GitHub Desktop** - Version control and work merging for the project.
 
+## Future Refinement
+Although the prototype successfully established the foundation of a networked third-person shooter, several areas could be further improved to achieve a more complete gameplay experience and stronger technical architecture.
+
+### Complete gameplay loop
+The current prototype focuses on establishing the core multiplayer combat foundation, including player movement, weapon handling, aiming, shooting, damage and respawn systems. Future improvements would include **completing the full gameplay loop** with objective-based mechanics, round progression, economy systems, weapon purchasing and additional gameplay features to create a more complete multiplayer experience.
+
+### Networking architecture and synchronization improvement
+While the current implementation successfully establishes server-authoritative combat behaviour, some potential authoritative issues may remain. Further improvements could be made in **planning network ownership and synchronization responsibilities** earlier during development to ensure behaviours are handled properly especially for network layer. Future exploration would include advanced networking techniques such as **lag compensation, client-side prediction, server reconciliation and anti-cheating handling** to improve responsiveness and provide a smoother multiplayer experience.
+
+### State architecture enhancement
+The current state architecture provides a flexible foundation for managing gameplay states, but further improvements could increase its scalability. One potential enhancement is **introducing more configurable parameters** for `StateBehaviourSO`, allowing behaviours to be customized directly when assigned to states instead of requiring separate configurations. Additionally, the transition system could be expanded to **support executing behaviours during state transitions** to handle transition-specific behaviours.
+
+### Third-person aiming and shooting refinement
+The current third-person aiming and shooting system provides a functional shooting experience by combining camera-based aiming, weapon direction calculation and recoil adjustment. However, further refinement is required to achieve a better balance between player responsiveness and realistic weapon behaviour. Future improvements could include **deeper research into aiming techniques, recoil handling and shooting feedback** commonly used in modern third-person shooters to design a better shooting experience.
+
+### Input system centralization
+The player input system has been set up, but the implementation was paused due to critical gameplay and networking issues that required prioritization. Future refinement would include **centralizing input handling into a dedicated input layer**, allowing gameplay systems to remain independent from direct input detection and improving scalability for different control schemes.
+
+### Game visual polishing
+The current prototype focuses mainly on functional gameplay systems, while visual and audio feedback remain minimized. Future improvements would include **adding and refining sound effects, user interfaces, visual effects, hit feedback and animations** to enhance the visual experience of the game.
+
+<br>
+
+This project provided valuable learning experiences through the challenges encountered during the development. The improvements identified throughout the process have strengthened my understanding of system design, networking and development planning, which I hope to apply in future projects, including my Final Year Project.
+
 ## Media
 <p align="center">
   <img src="Media/VersusMultiplayerShooter_BasicGameplayDemoGif.gif" width="720">
